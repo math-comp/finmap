@@ -54,7 +54,7 @@ Local Open Scope fmap_scope.
 Local Open Scope mset_scope.
 Local Open Scope nat_scope.
 
-Definition multiset (T : choiceType) := {fsfun T -> nat with 0}.
+Definition multiset@{u} (T : choiceType@{u}) := {fsfun T -> nat with 0}.
 Definition multiset_of (T : choiceType) & phant T := @multiset T.
 Notation "'{mset' T }" := (@multiset_of _ (Phant T))
   (format "'{mset'  T }") : mset_scope.
@@ -71,17 +71,12 @@ Identity Coercion multiset_multiset_of : multiset_of >-> multiset.
 Notation enum_mset_def A :=
   (flatten [seq nseq (A%mset x) x | x <- finsupp A%mset]).
 
-Module Type EnumMsetSig.
-Axiom f : forall K, multiset K -> seq K.
-Axiom E : f = (fun K (A : multiset K) => enum_mset_def A).
-End EnumMsetSig.
-Module EnumMset : EnumMsetSig.
-Definition f K (A : multiset K) := enum_mset_def A.
-Definition E := (erefl f).
+Module EnumMset.
+Elpi mlock Definition f@{u | u <= sub} (K : choiceType@{u}) (A : multiset K) := enum_mset_def A.
 End EnumMset.
 Notation enum_mset := EnumMset.f.
 Coercion enum_mset : multiset >-> seq.
-Canonical enum_mset_unlock := Unlockable EnumMset.E.
+Canonical enum_mset_unlock := Unlockable EnumMset.f.unlock.
 
 Canonical multiset_predType (K : choiceType) :=
   PredType (fun (A : multiset K) a => a \in enum_mset A).
@@ -296,13 +291,13 @@ Let msetE := (mset0E, msetE2, msetnE, msetnxx,
               mset1DE, mset1UE, msetB1E,
               mset_seqE, msetME).
 
-Lemma in_mset0 a : a \in mset0 = false.
+Lemma in_mset0 a : (a \in mset0) = false.
 Proof. by rewrite in_mset !msetE. Qed.
 
-Lemma in_msetn n a' a : a \in msetn n a' = (n > 0) && (a == a').
+Lemma in_msetn n a' a : (a \in msetn n a') = (n > 0) && (a == a').
 Proof. by rewrite in_mset msetE; case: (a == a'); rewrite ?andbT ?andbF. Qed.
 
-Lemma in_mset1 a' a : a \in [mset a'] = (a == a').
+Lemma in_mset1 a' a : (a \in [mset a']) = (a == a').
 Proof. by rewrite in_msetn. Qed.
 
 Lemma in_msetD A B a : (a \in A `+` B) = (a \in A) || (a \in B).
@@ -727,7 +722,7 @@ apply/eqP/andP => [<-|[/msubsetP AB /msubsetP BA]]; first by split.
 by apply/msetP=> a; apply/eqP; rewrite eqn_leq AB BA.
 Qed.
 
-Lemma msubEproper A B : A `<=` B = (A == B) || (A `<` B).
+Lemma msubEproper A B : (A `<=` B) = (A == B) || (A `<` B).
 Proof. by rewrite eqEmsubset -andb_orr orbN andbT. Qed.
 
 Lemma mproper_sub A B : A `<` B -> A `<=` B.
@@ -736,7 +731,7 @@ Proof. by rewrite msubEproper orbC => ->. Qed.
 Lemma eqVmproper A B : A `<=` B -> A = B \/ A `<` B.
 Proof. by rewrite msubEproper => /predU1P. Qed.
 
-Lemma mproperEneq A B : A `<` B = (A != B) && (A `<=` B).
+Lemma mproperEneq A B : (A `<` B) = (A != B) && (A `<=` B).
 Proof. by rewrite andbC eqEmsubset negb_and andb_orr andbN. Qed.
 
 Lemma mproper_neq A B : A `<` B -> A != B.
@@ -803,7 +798,7 @@ Proof. by do [apply: (iffP idP); rewrite !inE] => [/andP[]|[]] -> /eqP. Qed.
 Lemma gt0_msetnP n x a : 0 < n -> reflect (x = a) (x \in msetn n a).
 Proof. by move=> n_gt0; rewrite inE n_gt0 /=; exact: eqP. Qed.
 
-Lemma msetn1 n a : a \in msetn n a = (n > 0).
+Lemma msetn1 n a : (a \in msetn n a) = (n > 0).
 Proof. by rewrite inE eqxx andbT. Qed.
 
 Lemma mset1P x a : reflect (x = a) (x \in [mset a]).
