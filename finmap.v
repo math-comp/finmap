@@ -3,9 +3,7 @@
 
 From Corelib Require Import Setoid.
 From HB Require Import structures.
-Set Warnings "-notation-incompatible-format".
 From mathcomp Require Import ssreflect ssrbool ssrnat eqtype ssrfun seq.
-Set Warnings "notation-incompatible-format".
 From mathcomp Require Import choice finset finfun fintype bigop.
 
 (*****************************************************************************)
@@ -351,14 +349,6 @@ Reserved Notation "x .[\ k ]" (format "x .[\  k ]").
 Reserved Notation "x .[? k ]" (format "x .[?  k ]").
 Reserved Infix "`~`" (at level 52).
 Reserved Notation "[ 'fset' k ]" (at level 0, k at level 99, format "[ 'fset'  k ]").
-
-(* Copy of the ssrbool shim to ensure compatibility with MathComp v1.8.0. *)
-Definition PredType : forall T pT, (pT -> pred T) -> predType T.
-exact PredType || exact mkPredType.
-Defined.
-Arguments PredType [T pT] toP.
-
-Local Notation predOfType T := (pred_of_simpl (@pred_of_argType T)).
 
 Definition oextract (T : Type) (o : option T) : o -> T :=
   if o is Some t return o -> T then fun=> t else False_rect T \o notF.
@@ -1014,7 +1004,7 @@ Lemma imfset_rec (T : choiceType) (f : T -> K) (p : finmempred T)
 Proof.
 move=> PP v; have /imfsetP [k pk vv_eq] := valP v.
 pose vP := in_imfset f pk; suff -> : P v = P [` vP] by apply: PP.
-by congr P; apply/val_inj => /=; rewrite -vv_eq (*FIXME: was rewrite vv_eq*).
+by congr P; apply/val_inj => /=; rewrite vv_eq.
 Qed.
 
 Lemma mem_imfset (T : choiceType) (f : T -> K) (p : finmempred T) :
