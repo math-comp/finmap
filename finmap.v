@@ -152,95 +152,114 @@ Reserved Notation "f @` A" (at level 24).
 Reserved Notation "f @2` ( A , B )" (at level 24, format "f  @2`  ( A ,  B )").
 
 (* unary *)
-Reserved Notation "[ 'fset' E | x : T 'in' A ]" (at level 0, E, x at level 99).
-Reserved Notation "[ 'fset' E | x 'in' A ]" (at level 0, E, x at level 99).
-Reserved Notation "[ 'fset' E | x : A ]" (at level 0, E, x at level 99).
-Reserved Notation "[ 'fset'  x  :  T  'in'  A ]" (at level 0, x at level 99).
+Reserved Notation "[ 'fset' E | x 'in' A ]"
+  (at level 0, E, x at level 99, A at level 200).
+Reserved Notation "[ 'fset' E | x : A ]"
+  (at level 0, E, x at level 99, A at level 200).
+Reserved Notation "[ 'fset' E | x : T 'in' A ]"
+  (at level 0, E, x at level 99, T, A at level 200).
+Reserved Notation "[ 'fset' x 'in' A ]"
+  (at level 0, x at level 99, A at level 200).
+Reserved Notation "[ 'fset' x 'in' A | P ]"
+  (at level 0, x at level 99, A at level 200).
+Reserved Notation "[ 'fset' x 'in' A | P & Q ]"
+  (at level 0, x at level 99, A at level 200).
+Reserved Notation "[ 'fset' x : T | P ]"
+  (at level 0, x at level 99, T at level 200).
+Reserved Notation "[ 'fset' x : T | P & Q ]"
+  (at level 0, x at level 99, T at level 200).
+Reserved Notation "[ 'fset'  x  :  T  'in'  A ]"
+  (at level 0, x at level 99, T, A at level 200).
 Reserved Notation "[ 'fset'  x  :  T  'in'  A  |  P ]"
-  (at level 0, x at level 99).
-Reserved Notation "[ 'fset' x 'in' A | P ]" (at level 0, x at level 99).
-Reserved Notation "[ 'fset' x 'in' A ]" (at level 0, x at level 99).
-Reserved Notation "[ 'fset' x : T | P ]" (at level 0, x at level 99).
-Reserved Notation "[ 'fset' x : T | P & Q ]" (at level 0, x at level 99).
+  (at level 0, x at level 99, T, A at level 200).
 Reserved Notation "[ 'fset'  x  :  T  'in' A  |  P  &  Q ]"
-  (at level 0, x at level 99).
-Reserved Notation "[ 'fset' x 'in' A | P & Q ]" (at level 0, x at level 99).
+  (at level 0, x at level 99, T, A at level 200).
 
 (* binary *)
-Reserved Notation "[ 'fset' E | x : T 'in' A , y : T' 'in' B ]"
-  (at level 0, E, x at level 99, A at level 200, y at level 99).
 Reserved Notation "[ 'fset' E | x 'in' A , y 'in' B ]"
-  (at level 0, E, x at level 99, A at level 200, y at level 99).
+  (at level 0, E, x, y at level 99, A, B at level 200).
+Reserved Notation "[ 'fset' E | x : T 'in' A , y : T' 'in' B ]"
+  (at level 0, E, x, y at level 99, T, A, T', B at level 200).
 
 (* keyed parse only *)
-Reserved Notation "[ 'fset[' key ] E | x : T 'in' A ]"
-  (at level 0, E, x at level 99).
 Reserved Notation "[ 'fset[' key ] E | x 'in' A ]"
-  (at level 0, E, x at level 99).
-Reserved Notation "[ 'fset[' key ] E | x : A ]" (at level 0, E, x at level 99).
+  (at level 0, E, x at level 99, A at level 200).
 Reserved Notation "[ 'fset[' key ] E | x 'in' A & P ]"
-  (at level 0, E, x at level 99).
+  (at level 0, E, x at level 99, A at level 200).
+Reserved Notation "[ 'fset[' key ] E | x : A ]"
+  (at level 0, E, x at level 99, A at level 200).
 Reserved Notation "[ 'fset[' key ] E | x : A & P ]"
-  (at level 0, E, x at level 99).
-Reserved Notation "[ 'fset[' key ] E | x : T 'in' A , y : T' 'in' B ]"
-  (at level 0, E, x at level 99, A at level 200, y at level 99).
+  (at level 0, E, x at level 99, A at level 200).
+Reserved Notation "[ 'fset[' key ] E | x : T 'in' A ]"
+  (at level 0, E, x at level 99, T, A at level 200).
 Reserved Notation "[ 'fset[' key ] E | x 'in' A , y 'in' B ]"
-  (at level 0, E, x at level 99, A at level 200, y at level 99).
-Reserved Notation "[ 'fset[' key ] E | x : A , y : B ]"
-  (at level 0, E, x at level 99, A at level 200, y at level 99).
-Reserved Notation "[ 'fset[' key ] E | x : A , y 'in' B ]"
-  (at level 0, E, x, y at level 99).
-Reserved Notation "[ 'fset[' key ] E | x 'in' A , y : B ]"
-  (at level 0, E, x, y at level 99).
+  (at level 0, E, x, y at level 99, A, B at level 200).
 Reserved Notation "[ 'fset[' key ] E | x 'in' A , y 'in' B & P ]"
-  (at level 0, E, x, y at level 99).
-Reserved Notation "[ 'fset[' key ] E | x : A , y 'in' B & P ]"
-  (at level 0, E, x, y at level 99).
+  (at level 0, E, x, y at level 99, A, B at level 200).
+Reserved Notation "[ 'fset[' key ] E | x 'in' A , y : B ]"
+  (at level 0, E, x, y at level 99, A, B at level 200).
 Reserved Notation "[ 'fset[' key ] E | x 'in' A , y : B & P ]"
-  (at level 0, E, x, y at level 99).
+  (at level 0, E, x, y at level 99, A, B at level 200).
+Reserved Notation "[ 'fset[' key ] E | x : A , y 'in' B ]"
+  (at level 0, E, x, y at level 99, A, B at level 200).
+Reserved Notation "[ 'fset[' key ] E | x : A , y 'in' B & P ]"
+  (at level 0, E, x, y at level 99, A, B at level 200).
+Reserved Notation "[ 'fset[' key ] E | x : A , y : B ]"
+  (at level 0, E, x, y at level 99, A, B at level 200).
 Reserved Notation "[ 'fset[' key ] E | x : A , y : B & P ]"
-  (at level 0, E, x, y at level 99).
+  (at level 0, E, x, y at level 99, A, B at level 200).
+Reserved Notation "[ 'fset[' key ] E | x : T 'in' A , y : T' 'in' B ]"
+  (at level 0, E, x, y at level 99, T, A, T', B at level 200).
 
-Reserved Notation "[ 'fset[' key ]  x  :  T  'in'  A ]"
-  (at level 0, x at level 99).
-Reserved Notation "[ 'fset[' key ]  x  :  T  'in'  A  |  P ]"
-  (at level 0, x at level 99).
-Reserved Notation "[ 'fset[' key ] x 'in' A | P ]" (at level 0, x at level 99).
-Reserved Notation "[ 'fset[' key ] x 'in' A ]" (at level 0, x at level 99).
-Reserved Notation "[ 'fset[' key ] x : T | P ]" (at level 0, x at level 99).
-Reserved Notation "[ 'fset[' key ] x : T | P & Q ]" (at level 0, x at level 99).
-Reserved Notation "[ 'fset[' key ]  x  :  T  'in' A  |  P  &  Q ]"
-  (at level 0, x at level 99).
+Reserved Notation "[ 'fset[' key ] x 'in' A ]"
+  (at level 0, x at level 99, A at level 200).
+Reserved Notation "[ 'fset[' key ] x 'in' A | P ]"
+  (at level 0, x at level 99, A at level 200).
 Reserved Notation "[ 'fset[' key ] x 'in' A | P & Q ]"
-  (at level 0, x at level 99).
+  (at level 0, x at level 99, A at level 200).
+Reserved Notation "[ 'fset[' key ] x : T | P ]"
+  (at level 0, x at level 99, T at level 200).
+Reserved Notation "[ 'fset[' key ] x : T | P & Q ]"
+  (at level 0, x at level 99, T at level 200).
+Reserved Notation "[ 'fset[' key ]  x  :  T  'in'  A ]"
+  (at level 0, x at level 99, T, A at level 200).
+Reserved Notation "[ 'fset[' key ]  x  :  T  'in'  A  |  P ]"
+  (at level 0, x at level 99, T, A at level 200).
+Reserved Notation "[ 'fset[' key ]  x  :  T  'in' A  |  P  &  Q ]"
+  (at level 0, x at level 99, T, A at level 200).
 
 (* printing only *)
 Reserved Notation "[ 'f' 'set' E | x 'in' A ]"
-  (at level 0, E, x at level 99,
+  (at level 0, E, x at level 99, A at level 200,
    format "[ '[hv' 'f' 'set'  E '/ '  |  x  'in'  A ] ']'").
 Reserved Notation "[ 'f' 'set' E | x : A ]"
-  (at level 0, E, x at level 99,
+  (at level 0, E, x at level 99, A at level 200,
    format "[ '[hv' 'f' 'set'  E '/ '  |  x  :  A ] ']'").
-Reserved Notation "[ 'f' 'set' x 'in' A | P ]"
-  (at level 0, x at level 99, format "[ 'f' 'set'  x  'in'  A  |  P ]").
 Reserved Notation "[ 'f' 'set' x 'in' A ]"
-  (at level 0, x at level 99, format "[ 'f' 'set'  x  'in'  A ]").
-Reserved Notation "[ 'f' 'set' x : T | P ]"
-  (at level 0, x at level 99, format "[ 'f' 'set'  x  :  T  |  P ]").
-Reserved Notation "[ 'f' 'set' x : T | P & Q ]"
-  (at level 0, x at level 99, format "[ 'f' 'set'  x  :  T  |  P  &  Q ]").
+  (at level 0, x at level 99, A at level 200,
+   format "[ 'f' 'set'  x  'in'  A ]").
+Reserved Notation "[ 'f' 'set' x 'in' A | P ]"
+  (at level 0, x at level 99, A at level 200,
+   format "[ 'f' 'set'  x  'in'  A  |  P ]").
 Reserved Notation "[ 'f' 'set' x 'in' A | P & Q ]"
-  (at level 0, x at level 99, format "[ 'f' 'set'  x  'in'  A  |  P  &  Q ]").
+  (at level 0, x at level 99, A at level 200,
+   format "[ 'f' 'set'  x  'in'  A  |  P  &  Q ]").
+Reserved Notation "[ 'f' 'set' x : T | P ]"
+  (at level 0, x at level 99, T at level 200,
+   format "[ 'f' 'set'  x  :  T  |  P ]").
+Reserved Notation "[ 'f' 'set' x : T | P & Q ]"
+  (at level 0, x at level 99, T at level 200,
+   format "[ 'f' 'set'  x  :  T  |  P  &  Q ]").
 (* binary printing only *)
 Reserved Notation "[ 'f' 'set' E | x 'in' A , y 'in' B ]"
-  (at level 0, E, x at level 99, A at level 200, y at level 99,
+  (at level 0, E, x, y at level 99, A, B at level 200,
    format "[ '[hv' 'f' 'set'  E '/ '  |  x  'in'  A , '/' y  'in'  B ] ']'").
 
 Reserved Notation "{fset K }" (at level 0, format "{fset  K }").
 Reserved Notation "[ 'fset' a ]"
   (at level 0, a at level 99, format "[ 'fset'  a ]").
 Reserved Notation "[ 'fset' a : T ]"
-  (at level 0, a at level 99, format "[ 'fset'  a   :  T ]").
+  (at level 0, a at level 99, T at level 200, format "[ 'fset'  a   :  T ]").
 Reserved Notation "A `&` B" (at level 48, left associativity).
 Reserved Notation "A `*` B" (at level 46, left associativity).
 Reserved Notation "A `+` B" (at level 54, left associativity).
